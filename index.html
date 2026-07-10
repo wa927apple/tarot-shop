@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星際解密 — AI 流年財運解碼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="mystic-circle"></div>
+
+  <div class="page-wrapper">
+    <!-- ===== MAIN CARD: Customer Info + Pay ===== -->
+    <div class="card" id="mainCard">
+      <div class="card-header">
+        <div class="icon">✦</div>
+        <h1>星際解密</h1>
+        <p>以 AI 智慧為你揭開命運密碼<br>專業流年財運解讀，只需 HK$88</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <form id="decodeForm">
+        <div class="form-group">
+          <label for="name">姓名</label>
+          <input type="text" id="name" name="name" placeholder="請輸入您的真實姓名" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="result@yourdomain.com" required autocomplete="email">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="birthYear">出生年份</label>
+            <input type="number" id="birthYear" name="birthYear" placeholder="例如 1990" min="1900" max="2026" required>
+          </div>
+          <div class="form-group">
+            <label for="birthMonth">月份</label>
+            <input type="number" id="birthMonth" name="birthMonth" placeholder="MM" min="1" max="12" required>
+          </div>
+          <div class="form-group">
+            <label for="birthDay">日期</label>
+            <input type="number" id="birthDay" name="birthDay" placeholder="DD" min="1" max="31" required>
+          </div>
+        </div>
+
+        <div id="errorMsg" class="error-msg"></div>
+        <button type="submit" class="btn-submit" id="submitBtn">立即付費解碼</button>
+      </form>
+
+      <div class="card-footer">
+        星際解密團隊 · 以 AI 科技為您揭示財運密碼
+      </div>
+    </div>
+
+    <!-- ===== REPORT CARD: Generated after payment ===== -->
+    <div class="card" id="reportCard" style="display:none;">
+      <div class="card-header">
+        <div class="icon">✦</div>
+        <h1>您的財運解碼報告</h1>
+        <p id="reportSubtitle"></p>
+      </div>
+      <div class="divider"></div>
+      <div id="reportContent" class="report-body"></div>
+      <div class="divider"></div>
+      <div class="report-actions">
+        <button class="btn-download" id="downloadBtn">📥 下載 HTML 報告</button>
+        <button class="btn-copy" id="copyBtn">📋 複製全文</button>
+      </div>
+      <div class="card-footer">
+        此報告由 AI 生成，僅供參考 · 星際解密 © 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text"></div>
+  </div>
+
+  <!-- Stripe.js -->
+  <script src="https://js.stripe.com/v3/"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
