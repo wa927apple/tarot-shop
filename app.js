@@ -56,7 +56,7 @@ window.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('tarot_customer', JSON.stringify({
       name: '測試用戶',
       email: 'test@example.com',
-      year: 1990, month: 6, day: 15,
+      year: 2000, month: 6, day: 15,
     }));
     generateAndShowReport();
     return;
